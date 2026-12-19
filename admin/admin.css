@@ -1,0 +1,245 @@
+/* The four colours are the colour keys on a TV remote, and each keeps one job. */
+:root {
+  --case: #dfe4e8;
+  --ink: #15212c;
+  --quiet: #4b5a67;
+  --green: #1b7a43;
+  --yellow: #f4bd1a;
+  --red: #bf2a1d;
+  --blue: #1d5cb3;
+  --edge: rgba(21, 33, 44, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--case);
+  color: var(--ink);
+  font: 17px/1.5 Bahnschrift, "DIN Alternate", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+
+main {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+h1 {
+  margin: 0 0 1.25rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
+}
+
+.note {
+  color: var(--quiet);
+  font-size: 0.94rem;
+}
+
+/* What the TVs are showing */
+.screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  aspect-ratio: 16 / 9;
+  padding: 1.25rem 1.4rem;
+  border: 0.6rem solid var(--ink);
+  border-radius: 0.5rem;
+  background: #000;
+  color: #fff;
+}
+
+#name {
+  overflow-wrap: anywhere;
+  font-size: clamp(1.4rem, 6vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.15;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+#status {
+  margin-top: 0.35rem;
+  color: #d3dae0;
+}
+
+#timeline {
+  margin-top: 1rem;
+}
+
+.track {
+  height: 0.4rem;
+  background: #46525d;
+}
+
+#played {
+  height: 100%;
+  background: #fff;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+#time {
+  margin-top: 0.4rem;
+  font-size: 0.94rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keys */
+.keys {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin: 1.25rem 0 0.75rem;
+}
+
+.key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.75rem;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 0.9rem;
+  box-shadow: inset 0 -0.3rem 0 var(--edge);
+  background: var(--blue);
+  color: #fff;
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.keys .key {
+  min-height: 6rem;
+  font-size: 1.3rem;
+}
+
+.key:active {
+  box-shadow: none;
+  transform: translateY(0.12rem);
+}
+
+.key.green { background: var(--green); }
+.key.yellow { background: var(--yellow); color: var(--ink); }
+.key.red { background: var(--red); }
+
+.key:disabled {
+  background: #b3bdc5;
+  color: #3b4854;
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+.key svg {
+  width: 1.7rem;
+  height: 1.7rem;
+  flex: none;
+  fill: currentColor;
+}
+
+:focus-visible,
+.key:focus-within {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Upload */
+#upload {
+  margin-top: 2rem;
+}
+
+#upload .note {
+  margin-top: 0.75rem;
+}
+
+#file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+#upload.dropping .key {
+  outline: 3px dashed var(--ink);
+  outline-offset: 3px;
+}
+
+progress {
+  display: block;
+  width: 100%;
+  height: 0.8rem;
+  margin: 0.5rem 0;
+  accent-color: var(--blue);
+}
+
+#sending-text {
+  font-variant-numeric: tabular-nums;
+}
+
+#cancel {
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.address {
+  margin-top: 2rem;
+}
+
+.address a {
+  color: var(--blue);
+  font-size: 1.25rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Sign in */
+#login {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 22rem;
+}
+
+#password {
+  min-height: 3.25rem;
+  padding: 0 0.9rem;
+  border: 2px solid var(--ink);
+  border-radius: 0.5rem;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+#problem:not(:empty) {
+  margin-bottom: 1.25rem;
+  padding: 0.8rem 1rem;
+  border-left: 0.4rem solid var(--red);
+  background: #fff;
+}

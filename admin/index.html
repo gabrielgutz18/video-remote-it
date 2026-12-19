@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Screen remote</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <main>
+    <h1>Screen remote</h1>
+    <p id="problem" role="alert"></p>
+
+    <form id="login" hidden>
+      <label for="password">Admin password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <button class="key blue" type="submit">Sign in</button>
+    </form>
+
+    <div id="remote" hidden>
+      <section class="screen" aria-label="On the screens now">
+        <p id="name"></p>
+        <p id="status"></p>
+        <div id="timeline" hidden>
+          <div class="track"><div id="played"></div></div>
+          <p id="time"></p>
+        </div>
+      </section>
+
+      <div class="keys">
+        <button id="playback" class="key" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path></path></svg><span></span>
+        </button>
+        <button id="sound" class="key" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path></path></svg><span></span>
+        </button>
+      </div>
+
+      <p id="reach" class="note"></p>
+
+      <section id="upload" aria-label="Video">
+        <label class="key blue" id="choose">
+          <input id="file" type="file" accept="video/mp4,video/webm">
+          <span id="choose-text"></span>
+        </label>
+        <div id="sending" hidden>
+          <p id="sending-text"></p>
+          <progress id="progress" max="100" value="0"></progress>
+          <button id="cancel" type="button">Cancel upload</button>
+        </div>
+        <p class="note">MP4 (H.264) plays on most TVs. Up to 500 MB, though under 50 MB loads faster and stays inside Vercel's free plan for longer.</p>
+      </section>
+
+      <section class="address">
+        <h2>Open this on each TV</h2>
+        <a id="viewer" href="/" target="_blank" rel="noopener"></a>
+      </section>
+    </div>
+  </main>
+  <script src="/sync.js"></script>
+  <script type="module" src="/admin/admin.js"></script>
+</body>
+</html>
